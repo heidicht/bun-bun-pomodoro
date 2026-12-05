@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Bun Bun Pomodoro & Biscuit Jar 🐰🥨</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar" id="topbar">
+      <div class="brand">
+        <span>🐰</span>
+        <span>Bun Bun Focus</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-open-dex" class="chip-btn" type="button">📖 Dex</button>
+        <button id="btn-open-settings" class="chip-btn" type="button">⚙️ Settings</button>
+      </div>
+    </header>
+
+    <!-- LOBBY VIEW -->
+    <section id="view-lobby">
+      <div class="lobby-hero">
+        <img class="lobby-avatar" src="./assets/bun_bun_idle.jpg" alt="Bun Bun plush rabbit" />
+        <div class="lobby-meta">
+          <span id="lobby-set-badge" class="badge">🥨 Pretzel Biscuits</span>
+          <span id="lobby-level-badge" class="badge">📖 CEFR B2</span>
+          <span id="lobby-jar-badge" class="badge gold">🍪 Jar: 0</span>
+        </div>
+        <div class="cycle-row">
+          <span>Big Rest progress:</span>
+          <span id="cycle-dots" class="cycle-dots"></span>
+          <span id="cycle-label">0/4</span>
+        </div>
+      </div>
+
+      <div id="lobby-notice" class="notice-banner hidden"></div>
+
+      <div class="preset-row" id="preset-row">
+        <button type="button" class="preset-card" data-mins="15">
+          <strong>15m</strong>
+          <span>1 biscuit</span>
+        </button>
+        <button type="button" class="preset-card selected" data-mins="25">
+          <strong>25m</strong>
+          <span>2 biscuits</span>
+        </button>
+        <button type="button" class="preset-card" data-mins="45">
+          <strong>45m</strong>
+          <span>3 biscuits</span>
+        </button>
+      </div>
+
+      <button id="btn-start-focus" class="primary-btn" type="button">
+        Start Focus Sprint ✨
+      </button>
+
+      <p id="lobby-monk-hint" class="notice-banner hidden">
+        🧘 Focus Monk Mode is ON — Dex & rewards unlock only after you earn your rest.
+      </p>
+    </section>
+
+    <!-- MINIMALIST FOCUS / OVERTIME FLOW VIEW -->
+    <section id="view-focus" class="focus-view hidden">
+      <div id="focus-status" class="focus-status">FOCUSING · DISTRACTION-FREE</div>
+
+      <div class="ring-wrap">
+        <svg class="ring-svg" viewBox="0 0 200 200" aria-hidden="true">
+          <circle class="ring-track" cx="100" cy="100" r="88"></circle>
+          <circle id="ring-progress" class="ring-progress" cx="100" cy="100" r="88"></circle>
+        </svg>
+        <div class="ring-center">
+          <div id="focus-digits" class="timer-digits">25:00</div>
+          <div id="focus-sub" class="timer-sub">Stay steady</div>
+        </div>
+      </div>
+
+      <div id="focus-running-controls" class="focus-controls">
+        <button id="btn-pause-focus" class="ghost-btn" type="button">Pause</button>
+        <button id="btn-abandon-focus" class="ghost-btn" type="button">Give Up</button>
+      </div>
+
+      <div id="focus-overtime-controls" class="focus-controls hidden" style="flex-direction: column;">
+        <button id="btn-claim-rest" class="primary-btn gold-btn" type="button">
+          Done Flowing — Claim Biscuits & Rest 🥨
+        </button>
+        <span style="font-size: 12px; color: var(--muted); text-align: center;">
+          Keep flowing as long as you like (+10m earns a bonus Flow Biscuit!)
+        </span>
+      </div>
+    </section>
+
+    <!-- REST VIEW (SMALL REST & BIG REST) -->
+    <section id="view-rest" class="hidden" style="display: flex; flex-direction: column; gap: 12px;">
+      <div class="rest-header">
+        <span id="rest-badge" class="badge">☕ Small Rest · 05:00</span>
+        <div style="display: flex; gap: 6px;">
+          <button id="btn-zones" class="chip-btn" type="button">🎯</button>
+          <button id="btn-end-rest" class="chip-btn" type="button">Done Rest →</button>
+        </div>
+      </div>
+
+      <div id="rest-speech" class="speech">
+        You earned your break! Poke me or tap a biscuit below to feed me! 🥨🎀
+      </div>
+
+      <div class="stage-wrap">
+        <div id="stage" class="stage">
+          <div id="bun-wrapper" class="bun-wrapper bun-idle">
+            <img id="spr-idle" class="sprite-img" src="./assets/bun_bun_idle.jpg" style="opacity: 1;" alt="Bun Bun idle" />
+            <img id="spr-twitch" class="sprite-img" src="./assets/bun_bun_twitch.jpg" style="opacity: 0;" alt="Bun Bun twitch" />
+            <img id="spr-giggle" class="sprite-img" src="./assets/bun_bun_giggle.jpg" style="opacity: 0;" alt="Bun Bun giggle" />
+            <img id="spr-blush" class="sprite-img" src="./assets/bun_bun_blush.jpg" style="opacity: 0;" alt="Bun Bun blush" />
+            <img id="spr-grumpy" class="sprite-img" src="./assets/bun_bun_grumpy.jpg" style="opacity: 0;" alt="Bun Bun grumpy" />
+            <img id="spr-munch" class="sprite-img" src="./assets/bun_bun_munch.jpg" style="opacity: 0;" alt="Bun Bun munching" />
+          </div>
+
+          <button class="zone-btn" data-zone="ear-l" aria-label="Poke left ear" style="left: 14%; top: 10%; width: 22%; height: 52%;"></button>
+          <button class="zone-btn" data-zone="ear-r" aria-label="Poke right ear" style="left: 64%; top: 13%; width: 22%; height: 50%;"></button>
+          <button class="zone-btn" data-zone="cheek" aria-label="Poke cheeks" style="left: 32%; top: 16%; width: 36%; height: 29%;"></button>
+          <button class="zone-btn" data-zone="nose" aria-label="Poke nose" style="left: 43%; top: 32%; width: 14%; height: 12%; z-index: 22;"></button>
+          <button class="zone-btn" data-zone="belly" aria-label="Poke belly" style="left: 22%; top: 47%; width: 56%; height: 42%;"></button>
+        </div>
+      </div>
+
+      <!-- Active Vocab Biscuit Card (shown after feeding) -->
+      <div id="fed-vocab-card" class="vocab-card hidden"></div>
+
+      <!-- Biscuit Jar Tray -->
+      <div class="jar-section">
+        <div class="jar-title">
+          <span>🫙 Biscuit Jar (Tap to feed Bun Bun!)</span>
+          <span id="jar-count-label" style="color: var(--muted);">0 left</span>
+        </div>
+        <div id="jar-grid" class="jar-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FIRST-TIME SETUP MODAL -->
+  <div id="modal-setup" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>🎀 Welcome to Bun Bun Focus!</h2>
+      </div>
+      <p style="margin: 0; font-size: 13px; color: var(--muted);">
+        Pick your collectible biscuit jar and English vocabulary level. You can switch anytime later!
+      </p>
+
+      <div>
+        <div style="font-size: 12px; font-weight: 700; margin-bottom: 6px;">1. Choose Your Biscuit Set</div>
+        <div id="setup-sets" class="option-grid"></div>
+      </div>
+
+      <div>
+        <div style="font-size: 12px; font-weight: 700; margin-bottom: 6px;">2. Choose Vocabulary Level</div>
+        <div id="setup-levels" class="option-grid three"></div>
+      </div>
+
+      <button id="btn-finish-setup" class="primary-btn" type="button">
+        Let's Start Focusing! 🥨✨
+      </button>
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div id="modal-settings" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>⚙️ Settings</h2>
+        <button id="btn-close-settings" class="chip-btn" type="button">✕</button>
+      </div>
+
+      <div>
+        <div style="font-size: 12px; font-weight: 700; margin-bottom: 6px;">Biscuit Set</div>
+        <div id="settings-sets" class="option-grid"></div>
+        <div id="settings-set-lock-note" class="hidden" style="font-size: 11px; color: var(--muted); margin-top: 4px;">
+          🔒 Switching sets unlocks in Big Rest or Default Lobby!
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size: 12px; font-weight: 700; margin-bottom: 6px;">Vocabulary Level</div>
+        <div id="settings-levels" class="option-grid three"></div>
+      </div>
+
+      <label class="toggle-row">
+        <div>
+          <strong>Show 繁體中文 Meaning</strong>
+          <small>Display Traditional Chinese translation on vocab cards</small>
+        </div>
+        <input id="toggle-zh" type="checkbox" />
+      </label>
+
+      <label class="toggle-row">
+        <div>
+          <strong>🧘 Focus Monk Mode (超嚴格模式)</strong>
+          <small>Hide Biscuit Dex even in Lobby — pure focus only</small>
+        </div>
+        <input id="toggle-monk" type="checkbox" />
+      </label>
+
+      <label class="toggle-row">
+        <div>
+          <strong>🔊 Sound Effects</strong>
+          <small>Gentle overtime chime, biscuit crunch, and poke sounds</small>
+        </div>
+        <input id="toggle-sound" type="checkbox" />
+      </label>
+    </div>
+  </div>
+
+  <!-- BISCUIT DEX & VOCAB LOG MODAL -->
+  <div id="modal-dex" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>📖 Biscuit Dex & Vocab</h2>
+        <button id="btn-close-dex" class="chip-btn" type="button">✕</button>
+      </div>
+
+      <div class="tabs">
+        <button id="tab-dex" class="chip-btn active" type="button">🥨 Biscuits</button>
+        <button id="tab-vocab" class="chip-btn" type="button">📚 Vocab Log</button>
+      </div>
+
+      <div id="dex-panel">
+        <div id="dex-set-tabs" style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px;"></div>
+        <div id="dex-progress" style="font-size: 12px; color: var(--muted); margin-bottom: 8px;"></div>
+        <div id="dex-grid" class="dex-grid"></div>
+      </div>
+
+      <div id="vocab-panel" class="hidden">
+        <div id="vocab-list" class="vocab-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
