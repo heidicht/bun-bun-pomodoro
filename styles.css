@@ -465,11 +465,6 @@ body.mode-focus .app-shell {
   border-radius: 9999px;
 }
 
-.show-zones .zone-btn {
-  background: rgba(232, 121, 169, 0.18);
-  border: 1.5px dashed rgba(217, 91, 147, 0.55);
-}
-
 /* Biscuit Jar Tray */
 .jar-section {
   border-top: 1px solid var(--border);

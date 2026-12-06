@@ -69,7 +69,6 @@ const el = {
   btnClaimRest: document.getElementById('btn-claim-rest'),
 
   restBadge: document.getElementById('rest-badge'),
-  btnZones: document.getElementById('btn-zones'),
   btnEndRest: document.getElementById('btn-end-rest'),
   restSpeech: document.getElementById('rest-speech'),
   stage: document.getElementById('stage'),
@@ -667,11 +666,6 @@ el.btnEndRest.addEventListener('click', () => {
   phase = 'LOBBY';
   showNotice('');
   renderAll();
-});
-
-el.btnZones.addEventListener('click', () => {
-  el.stage.classList.toggle('show-zones');
-  el.btnZones.classList.toggle('active');
 });
 
 document.querySelectorAll('.zone-btn').forEach(btn => {
