@@ -175,7 +175,7 @@ function renderSetTiles(container, selectedId, onPick, disabled = false) {
     btn.innerHTML = `
       <span class="t-icon">${set.icon}</span>
       <strong>${set.name}</strong>
-      <small>${set.zhName}</small>
+      <small>${set.theme}</small>
     `;
     btn.addEventListener('click', () => {
       if (disabled) return;

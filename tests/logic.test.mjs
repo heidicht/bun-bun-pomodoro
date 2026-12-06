@@ -197,3 +197,42 @@ test('cross-device mergeStates preserves Dex unlocks, vocab logs, and highest to
   assert.throws(() => parseBackupJson('{"foo": 1}'));
   assert.equal(parseBackupJson(JSON.stringify(merged)).totalFocusMinutes, 75);
 });
+
+test('each biscuit set draws from its dedicated theme and Alphabet strictly matches A-Z', async () => {
+  const { THEMED_VOCAB } = await import('../js/data.js');
+
+  // Pretzel -> Bakery, Café & Sensory
+  const pretzelDraw = drawBiscuitReward({ setId: 'pretzel', vocabLevel: 'B2', rng: () => 0.3 });
+  assert.equal(pretzelDraw.theme, 'Bakery, Café & Sensory');
+  assert.ok(THEMED_VOCAB.pretzel.B2.some(w => w.id === pretzelDraw.vocab.id));
+
+  // Plain -> Relaxing & Cozy Moods
+  const plainDraw = drawBiscuitReward({ setId: 'plain', vocabLevel: 'C1', rng: () => 0.3 });
+  assert.equal(plainDraw.theme, 'Relaxing & Cozy Moods');
+  assert.ok(THEMED_VOCAB.plain.C1.some(w => w.id === plainDraw.vocab.id));
+
+  // Animal -> Animals & Nature
+  const animalDraw = drawBiscuitReward({ setId: 'animal', vocabLevel: 'B1', rng: () => 0.3 });
+  assert.equal(animalDraw.theme, 'Animals & Nature');
+  assert.ok(THEMED_VOCAB.animal.B1.some(w => w.id === animalDraw.vocab.id));
+
+  // Alphabet -> Verify EVERY letter A..Z matches its exact starting letter!
+  for (let i = 0; i < 26; i++) {
+    const letter = String.fromCharCode(65 + i);
+    // First rng() >= 0.1 avoids random golden; second picks index i out of 26 normals; third picks word 0
+    let call = 0;
+    const rng = () => {
+      call += 1;
+      if (call === 1) return 0.5;
+      if (call === 2) return (i + 0.01) / 26;
+      return 0;
+    };
+    const alphaDraw = drawBiscuitReward({ setId: 'alphabet', vocabLevel: 'B2', rng });
+    assert.equal(alphaDraw.letter, letter);
+    assert.equal(
+      alphaDraw.vocab.word[0].toUpperCase(),
+      letter,
+      `Expected ${letter} biscuit to match ${letter} word, got "${alphaDraw.vocab.word}"`
+    );
+  }
+});
