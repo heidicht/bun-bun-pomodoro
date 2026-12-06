@@ -650,13 +650,17 @@ if (!state.setupDone) {
   openSetupModal();
 }
 
-// Isolated Dev/Testing Module — ONLY loaded when ?dev=1 is present in the URL.
+// Isolated Dev/Testing Module — ONLY loaded when ?dev=... or an unlocked dev session exists.
 // Safe to delete ./dev-tools.js completely for public production rollout.
-if (new URLSearchParams(window.location.search).get('dev') === '1') {
+const devParam = new URLSearchParams(window.location.search).get('dev');
+let hasDevSession = false;
+try { hasDevSession = sessionStorage.getItem('bun_dev_unlocked') === '1'; } catch {}
+
+if (devParam || hasDevSession) {
   import('./dev-tools.js')
     .then(mod => {
-      if (mod && typeof mod.mountDevTools === 'function') {
-        mod.mountDevTools({
+      if (mod && typeof mod.initDevMode === 'function') {
+        mod.initDevMode(devParam, {
           fastForwardFocus: () => {
             if (!focusSession) startFocus();
             focusSession.startedAt = Date.now() - (focusSession.targetSeconds - 3) * 1000;

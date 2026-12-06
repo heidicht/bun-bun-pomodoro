@@ -17,12 +17,6 @@ A minimalist, flow-state-friendly Pomodoro focus companion and collectible vocab
 - **Focus Monk Mode (超嚴格模式)**: Optional toggle in Settings that hides even the Lobby Dex until you earn your rest.
 - **Auto-Save**: All progress saves automatically in `localStorage`.
 
-## Isolated Dev / Testing Mode
-The production app contains **zero** debug buttons. To test timer transitions and states quickly, append `?dev=1` to the URL:
-- `https://heidicht.github.io/bun-bun-pomodoro/?dev=1`
-
-`js/dev-tools.js` is dynamically imported only when `?dev=1` is present and can be deleted completely for a public rollout without breaking anything.
-
 ## Swapping Your Own Bun Bun Artwork
 All 6 expression sprites live cleanly in `assets/`:
 - `bun_bun_idle.jpg`, `bun_bun_twitch.jpg`, `bun_bun_giggle.jpg`, `bun_bun_blush.jpg`, `bun_bun_grumpy.jpg`, `bun_bun_munch.jpg`

@@ -150,3 +150,13 @@ test('feeding a biscuit updates Dex, VocabLog, and auto-saves via localStorage',
   assert.equal(reloaded.dex[reward.biscuitId].count, 1);
   assert.equal(reloaded.vocabLog[reward.vocab.id].seenCount, 1);
 });
+
+test('dev-tools SHA-256 gate hashes accurately and rejects wrong keys', async () => {
+  const { sha256Hex, verifyDevKey } = await import('../js/dev-tools.js');
+  assert.equal(
+    await sha256Hex('test'),
+    '9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08'
+  );
+  assert.equal(await verifyDevKey('0000000000000000'), false);
+  assert.equal(await verifyDevKey(''), false);
+});
