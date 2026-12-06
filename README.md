@@ -7,7 +7,7 @@ A minimalist, flow-state-friendly Pomodoro focus companion and collectible vocab
 - **Flow-State Overtime (`+MM:SS`)**: Reaching `00:00` plays only a super gentle chime (zero jumpscare alarms!) and seamlessly counts up so you can stay in flow as long as you want. Flowing `10m+` extra earns a bonus Flow Biscuit!
 - **4 Collectible Biscuit Sets**:
   - 🥨 **Pretzel Biscuits** (Salted, Chocolate-Dipped, Matcha, Cinnamon Sugar, Strawberry, Honey Butter, Rare Golden Crown)
-  - 🦁 **Animal Biscuits** (Tabekko-style)
+  - 🦁 **Animal Biscuits** (動物餅 — crispy animal shapes stamped with words)
   - 🔤 **Alphabet Biscuits** (A–Z paired with matching vocab)
   - 🍪 **Plain Biscuits** (Classic Butter, Honey, Vanilla, Cocoa)
 - **Stamped English Vocabulary**: CEFR `A2 / B1 / B2 / C1 / C2` + `Business English`, complete with English meaning, Bun Bun's cheeky Red Team memory hook, **🔊 Web Speech pronunciation**, and an optional **繁體中文** toggle.

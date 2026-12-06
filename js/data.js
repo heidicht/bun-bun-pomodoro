@@ -18,9 +18,9 @@ export const BISCUIT_SETS = {
   animal: {
     id: 'animal',
     name: 'Animal Biscuits',
-    zhName: '愉快動物餅',
+    zhName: '動物餅',
     icon: '🦁',
-    tagline: 'Tabekko-style crispy animals stamped with words',
+    tagline: 'Crispy animal-shaped biscuits stamped with words',
     items: [
       { id: 'animal_rabbit', name: 'Butter Rabbit', icon: '🐰', rarity: 'common', color: '#e8a2b2' },
       { id: 'animal_bear', name: 'Honey Bear', icon: '🐻', rarity: 'common', color: '#c68b59' },
