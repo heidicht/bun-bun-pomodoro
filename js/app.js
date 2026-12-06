@@ -11,8 +11,19 @@ import {
   formatClock
 } from './timer.js';
 import { playGentleFlowChime, playCrunchSound, playPokeSound, speakWord } from './audio.js';
+import {
+  loadSyncConfig,
+  saveSyncConfig,
+  clearSyncConfig,
+  mergeStates,
+  parseBackupJson,
+  pullFromGist,
+  pushToGist
+} from './sync.js';
 
 let state = loadState();
+let syncConfig = loadSyncConfig();
+let syncPushTimer = null;
 let phase = 'LOBBY'; // LOBBY | FOCUS | OVERTIME_FLOW | SMALL_REST | BIG_REST
 let focusSession = null;
 let restSession = null;
@@ -30,6 +41,7 @@ const RING_CIRCUMFERENCE = 2 * Math.PI * 88;
 // DOM refs
 const el = {
   topbar: document.getElementById('topbar'),
+  syncIndicator: document.getElementById('sync-indicator'),
   btnOpenDex: document.getElementById('btn-open-dex'),
   btnOpenSettings: document.getElementById('btn-open-settings'),
   viewLobby: document.getElementById('view-lobby'),
@@ -80,6 +92,17 @@ const el = {
   toggleMonk: document.getElementById('toggle-monk'),
   toggleSound: document.getElementById('toggle-sound'),
 
+  btnExportJson: document.getElementById('btn-export-json'),
+  btnImportJson: document.getElementById('btn-import-json'),
+  inputImportFile: document.getElementById('input-import-file'),
+  backupStatus: document.getElementById('backup-status'),
+  syncTokenInput: document.getElementById('sync-token-input'),
+  syncGistInput: document.getElementById('sync-gist-input'),
+  btnSyncNow: document.getElementById('btn-sync-now'),
+  btnCopyGist: document.getElementById('btn-copy-gist'),
+  btnSyncDisconnect: document.getElementById('btn-sync-disconnect'),
+  syncStatus: document.getElementById('sync-status'),
+
   modalDex: document.getElementById('modal-dex'),
   btnCloseDex: document.getElementById('btn-close-dex'),
   tabDex: document.getElementById('tab-dex'),
@@ -95,8 +118,34 @@ const el = {
 el.ringProgress.style.strokeDasharray = String(RING_CIRCUMFERENCE);
 el.ringProgress.style.strokeDashoffset = String(RING_CIRCUMFERENCE);
 
+function updateSyncBadge(text = '☁️ Synced') {
+  if (syncConfig.token && syncConfig.gistId) {
+    el.syncIndicator.textContent = text;
+    el.syncIndicator.classList.remove('hidden');
+  } else {
+    el.syncIndicator.classList.add('hidden');
+  }
+}
+
+function scheduleCloudPush() {
+  if (!syncConfig.token || !syncConfig.gistId) return;
+  clearTimeout(syncPushTimer);
+  updateSyncBadge('☁️ Syncing...');
+  syncPushTimer = setTimeout(async () => {
+    try {
+      const res = await pushToGist(syncConfig, state);
+      syncConfig = { ...syncConfig, gistId: res.gistId, lastSyncedAt: res.updatedAt };
+      saveSyncConfig(syncConfig);
+      updateSyncBadge('☁️ Synced');
+    } catch {
+      updateSyncBadge('☁️ Offline');
+    }
+  }, 1500);
+}
+
 function persist() {
   saveState(state);
+  scheduleCloudPush();
 }
 
 function showNotice(text) {
@@ -459,9 +508,24 @@ function openSettingsModal() {
     el.toggleZh.checked = Boolean(state.settings.showZh);
     el.toggleMonk.checked = Boolean(state.settings.focusMonkMode);
     el.toggleSound.checked = Boolean(state.settings.soundEnabled);
+    refreshSyncSettingsUI();
   };
   paint();
   el.modalSettings.classList.remove('hidden');
+}
+
+function refreshSyncSettingsUI() {
+  el.syncTokenInput.value = syncConfig.token || '';
+  el.syncGistInput.value = syncConfig.gistId || '';
+  const connected = Boolean(syncConfig.token && syncConfig.gistId);
+  el.btnCopyGist.classList.toggle('hidden', !connected);
+  el.btnSyncDisconnect.classList.toggle('hidden', !connected);
+  if (connected) {
+    const timeStr = syncConfig.lastSyncedAt ? new Date(syncConfig.lastSyncedAt).toLocaleTimeString() : 'ready';
+    el.syncStatus.textContent = `Connected · Gist ID: ${syncConfig.gistId} (last synced: ${timeStr})`;
+  } else {
+    el.syncStatus.textContent = 'Not connected (using local device storage).';
+  }
 }
 
 function openDexModal() {
@@ -644,10 +708,102 @@ el.tabVocab.addEventListener('click', () => {
   renderVocabLogContent();
 });
 
+// Local JSON Backup Export / Import
+el.btnExportJson.addEventListener('click', () => {
+  const stamp = new Date().toISOString().slice(0, 10);
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `bun-bun-backup-${stamp}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  el.backupStatus.textContent = `Downloaded bun-bun-backup-${stamp}.json!`;
+});
+
+el.btnImportJson.addEventListener('click', () => el.inputImportFile.click());
+
+el.inputImportFile.addEventListener('change', async () => {
+  const file = el.inputImportFile.files && el.inputImportFile.files[0];
+  if (!file) return;
+  try {
+    const text = await file.text();
+    const imported = parseBackupJson(text);
+    state = mergeStates(state, imported);
+    activeDexSet = state.settings.biscuitSet;
+    persist();
+    renderAll();
+    el.backupStatus.textContent = 'Backup merged & restored cleanly! ✨';
+  } catch (err) {
+    el.backupStatus.textContent = `Import failed: ${err.message}`;
+  } finally {
+    el.inputImportFile.value = '';
+  }
+});
+
+// Private GitHub Gist Cloud Sync
+async function runFullSync(manual = false) {
+  if (!syncConfig.token) return;
+  updateSyncBadge('☁️ Syncing...');
+  if (manual) el.syncStatus.textContent = 'Syncing with your private GitHub Gist...';
+  try {
+    if (syncConfig.gistId) {
+      const remote = await pullFromGist(syncConfig);
+      if (remote) {
+        state = mergeStates(state, remote);
+        activeDexSet = state.settings.biscuitSet;
+        saveState(state);
+        renderAll();
+      }
+    }
+    const pushed = await pushToGist(syncConfig, state);
+    syncConfig = { ...syncConfig, gistId: pushed.gistId, lastSyncedAt: pushed.updatedAt };
+    saveSyncConfig(syncConfig);
+    updateSyncBadge('☁️ Synced');
+    refreshSyncSettingsUI();
+  } catch (err) {
+    updateSyncBadge('☁️ Sync Error');
+    if (manual) el.syncStatus.textContent = `Sync failed: ${err.message}`;
+  }
+}
+
+el.btnSyncNow.addEventListener('click', async () => {
+  const token = el.syncTokenInput.value.trim();
+  const gistId = el.syncGistInput.value.trim();
+  if (!token) {
+    el.syncStatus.textContent = 'Please paste a GitHub token (with Gists permission) first.';
+    return;
+  }
+  syncConfig = { ...syncConfig, token, gistId };
+  saveSyncConfig(syncConfig);
+  await runFullSync(true);
+});
+
+el.btnCopyGist.addEventListener('click', async () => {
+  if (!syncConfig.gistId) return;
+  try {
+    await navigator.clipboard.writeText(syncConfig.gistId);
+    el.syncStatus.textContent = `Copied Gist ID (${syncConfig.gistId})! Paste it on your other device.`;
+  } catch {
+    el.syncStatus.textContent = `Gist ID: ${syncConfig.gistId}`;
+  }
+});
+
+el.btnSyncDisconnect.addEventListener('click', () => {
+  clearSyncConfig();
+  syncConfig = { token: '', gistId: '', lastSyncedAt: null };
+  updateSyncBadge();
+  refreshSyncSettingsUI();
+});
+
 // Boot
+updateSyncBadge();
 renderAll();
 if (!state.setupDone) {
   openSetupModal();
+}
+if (syncConfig.token && syncConfig.gistId) {
+  runFullSync(false);
 }
 
 // Isolated Dev/Testing Module — ONLY loaded when ?dev=... or an unlocked dev session exists.

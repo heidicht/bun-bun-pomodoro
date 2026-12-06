@@ -49,6 +49,7 @@ export function loadState(storage = globalThis.localStorage) {
 export function saveState(state, storage = globalThis.localStorage) {
   if (!storage) return false;
   try {
+    state.updatedAt = Date.now();
     storage.setItem(STORAGE_KEY, JSON.stringify(state));
     return true;
   } catch {

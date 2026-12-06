@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Bun Bun Pomodoro & Biscuit Jar 🐰🥨</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
@@ -15,19 +15,20 @@
         <span>Bun Bun Focus</span>
       </div>
       <div class="topbar-actions">
+        <span id="sync-indicator" class="badge hidden" title="Cloud Sync active">☁️ Synced</span>
         <button id="btn-open-dex" class="chip-btn" type="button">📖 Dex</button>
         <button id="btn-open-settings" class="chip-btn" type="button">⚙️ Settings</button>
       </div>
     </header>
 
-    <!-- LOBBY VIEW -->
-    <section id="view-lobby">
+    <!-- LOBBY VIEW (1-col mobile, 2-col desktop studio) -->
+    <section id="view-lobby" class="lobby-grid">
       <div class="lobby-hero">
         <img class="lobby-avatar" src="./assets/bun_bun_idle.jpg" alt="Bun Bun plush rabbit" />
         <div class="lobby-meta">
           <span id="lobby-set-badge" class="badge">🥨 Pretzel Biscuits</span>
           <span id="lobby-level-badge" class="badge">📖 CEFR B2</span>
-          <span id="lobby-jar-badge" class="badge gold">🍪 Jar: 0</span>
+          <span id="lobby-jar-badge" class="badge gold">🫙 Jar: 0</span>
         </div>
         <div class="cycle-row">
           <span>Big Rest progress:</span>
@@ -36,30 +37,32 @@
         </div>
       </div>
 
-      <div id="lobby-notice" class="notice-banner hidden"></div>
+      <div class="lobby-controls">
+        <div id="lobby-notice" class="notice-banner hidden"></div>
 
-      <div class="preset-row" id="preset-row">
-        <button type="button" class="preset-card" data-mins="15">
-          <strong>15m</strong>
-          <span>1 biscuit</span>
+        <div class="preset-row" id="preset-row">
+          <button type="button" class="preset-card" data-mins="15">
+            <strong>15m</strong>
+            <span>1 biscuit</span>
+          </button>
+          <button type="button" class="preset-card selected" data-mins="25">
+            <strong>25m</strong>
+            <span>2 biscuits</span>
+          </button>
+          <button type="button" class="preset-card" data-mins="45">
+            <strong>45m</strong>
+            <span>3 biscuits</span>
+          </button>
+        </div>
+
+        <button id="btn-start-focus" class="primary-btn" type="button">
+          Start Focus Sprint ✨
         </button>
-        <button type="button" class="preset-card selected" data-mins="25">
-          <strong>25m</strong>
-          <span>2 biscuits</span>
-        </button>
-        <button type="button" class="preset-card" data-mins="45">
-          <strong>45m</strong>
-          <span>3 biscuits</span>
-        </button>
+
+        <p id="lobby-monk-hint" class="notice-banner hidden">
+          🧘 Focus Monk Mode is ON — Dex & rewards unlock only after you earn your rest.
+        </p>
       </div>
-
-      <button id="btn-start-focus" class="primary-btn" type="button">
-        Start Focus Sprint ✨
-      </button>
-
-      <p id="lobby-monk-hint" class="notice-banner hidden">
-        🧘 Focus Monk Mode is ON — Dex & rewards unlock only after you earn your rest.
-      </p>
     </section>
 
     <!-- MINIMALIST FOCUS / OVERTIME FLOW VIEW -->
@@ -92,8 +95,8 @@
       </div>
     </section>
 
-    <!-- REST VIEW (SMALL REST & BIG REST) -->
-    <section id="view-rest" class="hidden" style="display: flex; flex-direction: column; gap: 12px;">
+    <!-- REST VIEW (1-col mobile, 2-col desktop workspace) -->
+    <section id="view-rest" class="rest-view hidden">
       <div class="rest-header">
         <span id="rest-badge" class="badge">☕ Small Rest · 05:00</span>
         <div style="display: flex; gap: 6px;">
@@ -102,39 +105,45 @@
         </div>
       </div>
 
-      <div id="rest-speech" class="speech">
-        You earned your break! Poke me or tap a biscuit below to feed me! 🥨🎀
-      </div>
-
-      <div class="stage-wrap">
-        <div id="stage" class="stage">
-          <div id="bun-wrapper" class="bun-wrapper bun-idle">
-            <img id="spr-idle" class="sprite-img" src="./assets/bun_bun_idle.jpg" style="opacity: 1;" alt="Bun Bun idle" />
-            <img id="spr-twitch" class="sprite-img" src="./assets/bun_bun_twitch.jpg" style="opacity: 0;" alt="Bun Bun twitch" />
-            <img id="spr-giggle" class="sprite-img" src="./assets/bun_bun_giggle.jpg" style="opacity: 0;" alt="Bun Bun giggle" />
-            <img id="spr-blush" class="sprite-img" src="./assets/bun_bun_blush.jpg" style="opacity: 0;" alt="Bun Bun blush" />
-            <img id="spr-grumpy" class="sprite-img" src="./assets/bun_bun_grumpy.jpg" style="opacity: 0;" alt="Bun Bun grumpy" />
-            <img id="spr-munch" class="sprite-img" src="./assets/bun_bun_munch.jpg" style="opacity: 0;" alt="Bun Bun munching" />
+      <div class="rest-grid">
+        <div class="rest-left">
+          <div id="rest-speech" class="speech">
+            You earned your break! Poke me or tap a biscuit below to feed me! 🥨🎀
           </div>
 
-          <button class="zone-btn" data-zone="ear-l" aria-label="Poke left ear" style="left: 14%; top: 10%; width: 22%; height: 52%;"></button>
-          <button class="zone-btn" data-zone="ear-r" aria-label="Poke right ear" style="left: 64%; top: 13%; width: 22%; height: 50%;"></button>
-          <button class="zone-btn" data-zone="cheek" aria-label="Poke cheeks" style="left: 32%; top: 16%; width: 36%; height: 29%;"></button>
-          <button class="zone-btn" data-zone="nose" aria-label="Poke nose" style="left: 43%; top: 32%; width: 14%; height: 12%; z-index: 22;"></button>
-          <button class="zone-btn" data-zone="belly" aria-label="Poke belly" style="left: 22%; top: 47%; width: 56%; height: 42%;"></button>
-        </div>
-      </div>
+          <div class="stage-wrap">
+            <div id="stage" class="stage">
+              <div id="bun-wrapper" class="bun-wrapper bun-idle">
+                <img id="spr-idle" class="sprite-img" src="./assets/bun_bun_idle.jpg" style="opacity: 1;" alt="Bun Bun idle" />
+                <img id="spr-twitch" class="sprite-img" src="./assets/bun_bun_twitch.jpg" style="opacity: 0;" alt="Bun Bun twitch" />
+                <img id="spr-giggle" class="sprite-img" src="./assets/bun_bun_giggle.jpg" style="opacity: 0;" alt="Bun Bun giggle" />
+                <img id="spr-blush" class="sprite-img" src="./assets/bun_bun_blush.jpg" style="opacity: 0;" alt="Bun Bun blush" />
+                <img id="spr-grumpy" class="sprite-img" src="./assets/bun_bun_grumpy.jpg" style="opacity: 0;" alt="Bun Bun grumpy" />
+                <img id="spr-munch" class="sprite-img" src="./assets/bun_bun_munch.jpg" style="opacity: 0;" alt="Bun Bun munching" />
+              </div>
 
-      <!-- Active Vocab Biscuit Card (shown after feeding) -->
-      <div id="fed-vocab-card" class="vocab-card hidden"></div>
-
-      <!-- Biscuit Jar Tray -->
-      <div class="jar-section">
-        <div class="jar-title">
-          <span>🫙 Biscuit Jar (Tap to feed Bun Bun!)</span>
-          <span id="jar-count-label" style="color: var(--muted);">0 left</span>
+              <button class="zone-btn" data-zone="ear-l" aria-label="Poke left ear" style="left: 14%; top: 10%; width: 22%; height: 52%;"></button>
+              <button class="zone-btn" data-zone="ear-r" aria-label="Poke right ear" style="left: 64%; top: 13%; width: 22%; height: 50%;"></button>
+              <button class="zone-btn" data-zone="cheek" aria-label="Poke cheeks" style="left: 32%; top: 16%; width: 36%; height: 29%;"></button>
+              <button class="zone-btn" data-zone="nose" aria-label="Poke nose" style="left: 43%; top: 32%; width: 14%; height: 12%; z-index: 22;"></button>
+              <button class="zone-btn" data-zone="belly" aria-label="Poke belly" style="left: 22%; top: 47%; width: 56%; height: 42%;"></button>
+            </div>
+          </div>
         </div>
-        <div id="jar-grid" class="jar-grid"></div>
+
+        <div class="rest-right">
+          <!-- Active Vocab Biscuit Card (shown after feeding) -->
+          <div id="fed-vocab-card" class="vocab-card hidden"></div>
+
+          <!-- Biscuit Jar Tray -->
+          <div class="jar-section">
+            <div class="jar-title">
+              <span>🫙 Biscuit Jar (Tap to feed Bun Bun!)</span>
+              <span id="jar-count-label" style="color: var(--muted);">0 left</span>
+            </div>
+            <div id="jar-grid" class="jar-grid"></div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -188,7 +197,7 @@
 
       <label class="toggle-row">
         <div>
-          <strong>Show 繁體中文 Meaning</strong>
+          <strong>Show Traditional Chinese Meaning</strong>
           <small>Display Traditional Chinese translation on vocab cards</small>
         </div>
         <input id="toggle-zh" type="checkbox" />
@@ -209,6 +218,35 @@
         </div>
         <input id="toggle-sound" type="checkbox" />
       </label>
+
+      <!-- Backup & Cross-Device Sync -->
+      <div class="sync-box">
+        <div style="font-size: 13px; font-weight: 700;">💾 Local Backup (JSON)</div>
+        <div class="sync-actions">
+          <button id="btn-export-json" class="chip-btn" type="button">⬇️ Export Backup</button>
+          <button id="btn-import-json" class="chip-btn" type="button">⬆️ Import Backup</button>
+          <input id="input-import-file" type="file" accept="application/json,.json" class="hidden" />
+        </div>
+        <div id="backup-status" class="sync-status"></div>
+      </div>
+
+      <details class="sync-box" id="cloud-sync-details">
+        <summary>
+          <span>☁️ Cross-Device Cloud Sync (Private Gist)</span>
+          <span style="font-size: 11px; color: var(--muted);">Optional ▾</span>
+        </summary>
+        <p style="margin: 6px 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.45;">
+          Sync your jar & Dex across phone and computer using your own private GitHub Gist. Your token stays strictly in this browser—never uploaded to any server.
+        </p>
+        <input id="sync-token-input" class="sync-input" type="password" autocomplete="off" placeholder="GitHub Token (Gists read/write permission only)" />
+        <input id="sync-gist-input" class="sync-input" type="text" autocomplete="off" placeholder="Gist ID (leave blank on 1st device to auto-create)" />
+        <div class="sync-actions">
+          <button id="btn-sync-now" class="chip-btn active" type="button">☁️ Save & Sync Now</button>
+          <button id="btn-copy-gist" class="chip-btn hidden" type="button">📋 Copy Gist ID</button>
+          <button id="btn-sync-disconnect" class="chip-btn hidden" type="button">Disconnect</button>
+        </div>
+        <div id="sync-status" class="sync-status">Not connected (using local device storage).</div>
+      </details>
     </div>
   </div>
 

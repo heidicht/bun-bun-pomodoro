@@ -160,3 +160,40 @@ test('dev-tools SHA-256 gate hashes accurately and rejects wrong keys', async ()
   assert.equal(await verifyDevKey('0000000000000000'), false);
   assert.equal(await verifyDevKey(''), false);
 });
+
+test('cross-device mergeStates preserves Dex unlocks, vocab logs, and highest totals without loss', async () => {
+  const { mergeStates, parseBackupJson } = await import('../js/sync.js');
+
+  const phone = {
+    ...createDefaultState(),
+    setupDone: true,
+    updatedAt: 2000,
+    totalFocusMinutes: 50,
+    dex: { pretzel_salted: { count: 2, firstEarnedAt: 100, setId: 'pretzel' } },
+    vocabLog: { b2_diligent: { seenCount: 1, level: 'B2', lastSeenAt: 1500 } }
+  };
+
+  const laptop = {
+    ...createDefaultState(),
+    setupDone: true,
+    updatedAt: 3000,
+    totalFocusMinutes: 75,
+    dex: {
+      pretzel_salted: { count: 1, firstEarnedAt: 500, setId: 'pretzel' },
+      pretzel_matcha: { count: 1, firstEarnedAt: 2500, setId: 'pretzel' }
+    },
+    vocabLog: { c1_audacious: { seenCount: 2, level: 'C1', lastSeenAt: 2800 } }
+  };
+
+  const merged = mergeStates(phone, laptop);
+  assert.equal(merged.totalFocusMinutes, 75);
+  assert.equal(merged.dex.pretzel_salted.count, 2);
+  assert.equal(merged.dex.pretzel_salted.firstEarnedAt, 100);
+  assert.equal(merged.dex.pretzel_matcha.count, 1);
+  assert.equal(merged.vocabLog.b2_diligent.seenCount, 1);
+  assert.equal(merged.vocabLog.c1_audacious.seenCount, 2);
+
+  // Backup parser rejects invalid JSON payloads
+  assert.throws(() => parseBackupJson('{"foo": 1}'));
+  assert.equal(parseBackupJson(JSON.stringify(merged)).totalFocusMinutes, 75);
+});

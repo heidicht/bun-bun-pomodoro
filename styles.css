@@ -29,7 +29,7 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  padding: 18px 14px calc(18px + env(safe-area-inset-bottom, 0px));
   transition: background 0.4s ease;
 }
 
@@ -43,19 +43,20 @@ body.mode-focus {
 
 .app-shell {
   width: 100%;
-  max-width: 430px;
+  max-width: 440px;
   background: var(--card);
   border: 1.5px solid var(--border);
   border-radius: 28px;
-  padding: 18px 18px 20px;
+  padding: 20px 18px 24px;
   box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  transition: box-shadow 0.35s ease, border-color 0.35s ease;
+  gap: 18px;
+  transition: max-width 0.3s ease, box-shadow 0.35s ease, border-color 0.35s ease;
 }
 
 body.mode-focus .app-shell {
+  max-width: 480px;
   background: #fffdf9;
   border-color: #ece2d8;
   box-shadow: 0 8px 24px rgba(130, 110, 95, 0.07);
@@ -66,8 +67,8 @@ body.mode-focus .app-shell {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding-bottom: 10px;
+  gap: 10px;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--border);
 }
 
@@ -76,13 +77,13 @@ body.mode-focus .app-shell {
   align-items: center;
   gap: 8px;
   font-weight: 700;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .topbar-actions {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .chip-btn {
@@ -90,8 +91,8 @@ body.mode-focus .app-shell {
   background: #fff;
   color: var(--ink);
   border-radius: 9999px;
-  padding: 5px 11px;
-  font-size: 12px;
+  padding: 6px 12px;
+  font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
   transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
@@ -110,14 +111,18 @@ body.mode-focus .app-shell {
   width: 100%;
   border: none;
   border-radius: 18px;
-  padding: 14px 18px;
-  font-size: 15px;
+  padding: 15px 20px;
+  font-size: 15.5px;
   font-weight: 700;
   color: #fff;
   background: linear-gradient(135deg, var(--pink) 0%, var(--pink-strong) 100%);
   box-shadow: 0 6px 18px rgba(217, 91, 147, 0.25);
   cursor: pointer;
   transition: transform 0.12s ease, filter 0.15s ease;
+}
+
+.primary-btn:hover {
+  filter: brightness(1.03);
 }
 
 .primary-btn:active {
@@ -134,8 +139,8 @@ body.mode-focus .app-shell {
   background: transparent;
   color: var(--muted);
   border-radius: 14px;
-  padding: 10px 14px;
-  font-size: 13px;
+  padding: 10px 16px;
+  font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease;
@@ -146,23 +151,37 @@ body.mode-focus .app-shell {
   color: var(--ink);
 }
 
-/* Lobby */
+/* Lobby Layout (Mobile-first 1-col, generous spacing) */
+.lobby-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
 .lobby-hero {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 10px;
-  padding: 6px 0;
+  gap: 14px;
+  padding: 4px 0;
+}
+
+.lobby-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
 }
 
 .lobby-avatar {
-  width: 112px;
-  height: 112px;
+  width: 124px;
+  height: 124px;
   border-radius: 9999px;
   object-fit: cover;
   border: 3px solid var(--border);
   background: var(--cream);
+  box-shadow: 0 6px 18px rgba(180, 110, 145, 0.12);
 }
 
 .cycle-row {
@@ -170,18 +189,18 @@ body.mode-focus .app-shell {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--muted);
 }
 
 .cycle-dots {
   display: inline-flex;
-  gap: 5px;
+  gap: 6px;
 }
 
 .cycle-dot {
-  width: 10px;
-  height: 10px;
+  width: 11px;
+  height: 11px;
   border-radius: 9999px;
   border: 1.5px solid var(--pink);
   background: transparent;
@@ -194,7 +213,7 @@ body.mode-focus .app-shell {
 .preset-row {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  gap: 10px;
   width: 100%;
 }
 
@@ -202,23 +221,27 @@ body.mode-focus .app-shell {
   border: 1.5px solid var(--border);
   background: #fff;
   border-radius: 16px;
-  padding: 10px 6px;
+  padding: 13px 8px;
   text-align: center;
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
+.preset-card:hover {
+  border-color: var(--pink);
+}
+
 .preset-card strong {
   display: block;
-  font-size: 16px;
+  font-size: 17px;
   color: var(--ink);
 }
 
 .preset-card span {
   display: block;
-  font-size: 11px;
+  font-size: 11.5px;
   color: var(--muted);
-  margin-top: 2px;
+  margin-top: 3px;
 }
 
 .preset-card.selected {
@@ -230,20 +253,20 @@ body.mode-focus .app-shell {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 6px;
+  gap: 8px;
   font-size: 12px;
 }
 
 .badge {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 4px 10px;
+  gap: 5px;
+  padding: 5px 11px;
   border-radius: 9999px;
   background: #fdf5f8;
   border: 1px solid var(--border);
   color: var(--ink);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
 }
 
@@ -254,10 +277,11 @@ body.mode-focus .app-shell {
 }
 
 .notice-banner {
+  margin: 0;
   background: #fff9fb;
   border: 1px solid var(--border);
   border-radius: 16px;
-  padding: 10px 12px;
+  padding: 11px 14px;
   font-size: 12.5px;
   line-height: 1.45;
   color: var(--ink);
@@ -269,16 +293,16 @@ body.mode-focus .app-shell {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
-  padding: 14px 4px 8px;
+  gap: 22px;
+  padding: 16px 4px 10px;
 }
 
 .focus-status {
   font-size: 12.5px;
   font-weight: 600;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.04em;
   color: var(--muted);
-  padding: 5px 14px;
+  padding: 6px 15px;
   border-radius: 9999px;
   background: #f6efe7;
 }
@@ -290,8 +314,8 @@ body.mode-focus .app-shell {
 
 .ring-wrap {
   position: relative;
-  width: 224px;
-  height: 224px;
+  width: 232px;
+  height: 232px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -327,7 +351,7 @@ body.mode-focus .app-shell {
 }
 
 .timer-digits {
-  font-size: 44px;
+  font-size: 46px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
@@ -335,19 +359,25 @@ body.mode-focus .app-shell {
 }
 
 .timer-sub {
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--muted);
-  margin-top: 2px;
+  margin-top: 3px;
 }
 
 .focus-controls {
   display: flex;
-  gap: 10px;
+  gap: 12px;
   width: 100%;
   justify-content: center;
 }
 
 /* Rest Interactive Stage */
+.rest-view {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
 .rest-header {
   display: flex;
   align-items: center;
@@ -355,15 +385,34 @@ body.mode-focus .app-shell {
   gap: 8px;
 }
 
+.rest-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rest-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.rest-right {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
 .speech {
   width: 100%;
-  min-height: 48px;
-  padding: 9px 12px;
+  min-height: 50px;
+  padding: 10px 14px;
   border-radius: 16px;
   background: #fff9fb;
   border: 1.5px solid var(--border);
   font-size: 13px;
-  line-height: 1.4;
+  line-height: 1.45;
   text-align: center;
   display: flex;
   align-items: center;
@@ -373,12 +422,13 @@ body.mode-focus .app-shell {
 .stage-wrap {
   display: flex;
   justify-content: center;
+  width: 100%;
 }
 
 .stage {
   position: relative;
-  width: min(275px, 76vw);
-  height: min(275px, 76vw);
+  width: min(280px, 76vw);
+  height: min(280px, 76vw);
   border-radius: 24px;
   overflow: hidden;
   background: var(--cream);
@@ -423,17 +473,17 @@ body.mode-focus .app-shell {
 /* Biscuit Jar Tray */
 .jar-section {
   border-top: 1px solid var(--border);
-  padding-top: 12px;
+  padding-top: 14px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .jar-title {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 700;
 }
 
@@ -447,7 +497,7 @@ body.mode-focus .app-shell {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 7px 11px;
+  padding: 8px 12px;
   border-radius: 14px;
   border: 1.5px solid var(--border);
   background: #fffdf9;
@@ -474,10 +524,10 @@ body.mode-focus .app-shell {
   background: #fffaf4;
   border: 1.5px solid #f0d7b8;
   border-radius: 18px;
-  padding: 12px 14px;
+  padding: 13px 15px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 7px;
 }
 
 .vocab-top {
@@ -501,22 +551,22 @@ body.mode-focus .app-shell {
 }
 
 .vocab-en {
-  font-size: 13px;
-  line-height: 1.4;
+  font-size: 13.5px;
+  line-height: 1.45;
 }
 
 .vocab-zh {
-  font-size: 12.5px;
+  font-size: 13px;
   color: #8f4b6d;
   font-weight: 600;
 }
 
 .vocab-hook {
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--muted);
   background: #fff;
   border-radius: 10px;
-  padding: 7px 9px;
+  padding: 8px 10px;
   border: 1px solid #f2e5d7;
 }
 
@@ -535,17 +585,17 @@ body.mode-focus .app-shell {
 
 .modal-card {
   width: 100%;
-  max-width: 420px;
-  max-height: 86dvh;
+  max-width: 440px;
+  max-height: 88dvh;
   overflow-y: auto;
   background: #fff;
   border: 1.5px solid var(--border);
   border-radius: 24px;
-  padding: 18px;
+  padding: 20px;
   box-shadow: 0 20px 50px rgba(60, 30, 48, 0.22);
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 15px;
 }
 
 .modal-head {
@@ -557,7 +607,7 @@ body.mode-focus .app-shell {
 
 .modal-head h2 {
   margin: 0;
-  font-size: 17px;
+  font-size: 18px;
 }
 
 .option-grid {
@@ -574,7 +624,7 @@ body.mode-focus .app-shell {
   border: 1.5px solid var(--border);
   background: #fff;
   border-radius: 14px;
-  padding: 10px 8px;
+  padding: 10px 9px;
   text-align: left;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -608,7 +658,7 @@ body.mode-focus .app-shell {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 10px 12px;
+  padding: 11px 13px;
   border: 1px solid var(--border);
   border-radius: 14px;
   font-size: 13px;
@@ -620,11 +670,58 @@ body.mode-focus .app-shell {
   color: var(--muted);
 }
 
+.sync-box {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 12px 13px;
+  background: #fffbfd;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sync-box summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sync-input {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1.5px solid var(--border);
+  border-radius: 11px;
+  font-size: 12.5px;
+  color: var(--ink);
+  background: #fff;
+  outline: none;
+}
+
+.sync-input:focus {
+  border-color: var(--pink);
+}
+
+.sync-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sync-status {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
 .tabs {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   border-bottom: 1px solid var(--border);
-  padding-bottom: 8px;
+  padding-bottom: 10px;
 }
 
 .dex-grid {
@@ -657,7 +754,106 @@ body.mode-focus .app-shell {
 .vocab-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
+}
+
+/* ============================================================
+   DESKTOP RESPONSIVE STUDIO (>= 768px)
+   ============================================================ */
+@media (min-width: 768px) {
+  body {
+    padding: 32px 24px;
+  }
+
+  .app-shell {
+    max-width: 860px;
+    padding: 28px 32px 32px;
+    border-radius: 32px;
+    gap: 24px;
+  }
+
+  body.mode-focus .app-shell {
+    max-width: 560px;
+    padding: 36px 40px;
+  }
+
+  .brand {
+    font-size: 18px;
+  }
+
+  .chip-btn {
+    padding: 7px 14px;
+    font-size: 13px;
+  }
+
+  /* 2-Column Lobby */
+  .lobby-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 36px;
+    align-items: center;
+    padding: 10px 4px;
+  }
+
+  .lobby-avatar {
+    width: 164px;
+    height: 164px;
+  }
+
+  .lobby-controls {
+    gap: 18px;
+  }
+
+  .preset-card {
+    padding: 16px 10px;
+  }
+
+  .preset-card strong {
+    font-size: 19px;
+  }
+
+  .primary-btn {
+    padding: 16px 22px;
+    font-size: 16px;
+  }
+
+  /* Larger Serene Focus Ring on Desktop */
+  .ring-wrap {
+    width: 280px;
+    height: 280px;
+  }
+
+  .timer-digits {
+    font-size: 56px;
+  }
+
+  /* 2-Column Rest Workspace */
+  .rest-grid {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+
+  .stage {
+    width: 340px;
+    height: 340px;
+  }
+
+  .jar-section {
+    border-top: none;
+    padding-top: 0;
+  }
+
+  .modal-card {
+    max-width: 560px;
+    padding: 24px;
+  }
+
+  .dex-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
 }
 
 /* Animations */
