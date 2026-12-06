@@ -222,7 +222,7 @@ function renderVocabCard(targetEl, biscuit, isNewBiscuit = false) {
       <button type="button" class="chip-btn btn-speak">🔊 Pronounce</button>
     </div>
     <div class="vocab-en">${v.en}</div>
-    ${state.settings.showZh ? `<div class="vocab-zh">繁中：${v.zh}</div>` : ''}
+    ${state.settings.showZh ? `<div class="vocab-zh">${v.zh}</div>` : ''}
     <div class="vocab-hook">🐰 "${v.hook}"</div>
     <div style="font-size: 11px; color: var(--muted); display: flex; justify-content: space-between;">
       <span>${biscuit.icon} ${biscuit.name}${biscuit.rarity === 'golden' ? ' (RARE GOLDEN!)' : ''}</span>
@@ -535,7 +535,7 @@ function renderVocabLogContent() {
         <button type="button" class="chip-btn btn-speak">🔊</button>
       </div>
       <div class="vocab-en">${w.en}</div>
-      ${state.settings.showZh ? `<div class="vocab-zh">繁中：${w.zh}</div>` : ''}
+      ${state.settings.showZh ? `<div class="vocab-zh">${w.zh}</div>` : ''}
       <div class="vocab-hook">🐰 "${w.hook}"</div>
     `;
     card.querySelector('.btn-speak').addEventListener('click', () => speakWord(w.word));
