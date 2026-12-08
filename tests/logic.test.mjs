@@ -236,3 +236,83 @@ test('each biscuit set draws from its dedicated theme and Alphabet strictly matc
     );
   }
 });
+
+test('sync config storage saves, trims, loads, and clears cleanly', async () => {
+  const { loadSyncConfig, saveSyncConfig, clearSyncConfig } = await import('../js/sync.js');
+  const storage = createMemoryStorage();
+
+  assert.deepEqual(loadSyncConfig(storage), { token: '', gistId: '', lastSyncedAt: null });
+
+  assert.equal(saveSyncConfig({ token: '  tok_123  ', gistId: '  gist_abc  ', lastSyncedAt: 999 }, storage), true);
+  assert.deepEqual(loadSyncConfig(storage), { token: 'tok_123', gistId: 'gist_abc', lastSyncedAt: 999 });
+
+  clearSyncConfig(storage);
+  assert.deepEqual(loadSyncConfig(storage), { token: '', gistId: '', lastSyncedAt: null });
+});
+
+test('pushToGist creates new private Gist (POST) and updates existing Gist (PATCH) with mocked fetch', async () => {
+  const { pushToGist } = await import('../js/sync.js');
+  const state = createDefaultState();
+  const calls = [];
+
+  const mockFetch = async (url, opts) => {
+    calls.push({ url, opts });
+    return {
+      ok: true,
+      status: 200,
+      json: async () => ({ id: 'new_gist_42' })
+    };
+  };
+
+  // 1. Create new secret Gist
+  const created = await pushToGist({ token: 'fake_tok', gistId: '' }, state, mockFetch);
+  assert.equal(created.gistId, 'new_gist_42');
+  assert.equal(calls[0].url, 'https://api.github.com/gists');
+  assert.equal(calls[0].opts.method, 'POST');
+  const postBody = JSON.parse(calls[0].opts.body);
+  assert.equal(postBody.public, false);
+  assert.ok(postBody.files['bun-bun-pomodoro-save.json']);
+
+  // 2. Update existing Gist
+  const updated = await pushToGist({ token: 'fake_tok', gistId: 'new_gist_42' }, state, mockFetch);
+  assert.equal(updated.gistId, 'new_gist_42');
+  assert.equal(calls[1].url, 'https://api.github.com/gists/new_gist_42');
+  assert.equal(calls[1].opts.method, 'PATCH');
+
+  // 3. Reject missing token or HTTP 401
+  await assert.rejects(() => pushToGist({ token: '', gistId: '' }, state, mockFetch), /Missing GitHub token/);
+  await assert.rejects(
+    () => pushToGist({ token: 'bad_tok', gistId: '' }, state, async () => ({ ok: false, status: 401 })),
+    /HTTP 401/
+  );
+});
+
+test('pullFromGist parses valid backup, returns null if file missing, and throws on HTTP error', async () => {
+  const { pullFromGist } = await import('../js/sync.js');
+  const sample = { ...createDefaultState(), totalFocusMinutes: 120 };
+
+  const okFetch = async () => ({
+    ok: true,
+    status: 200,
+    json: async () => ({
+      files: {
+        'bun-bun-pomodoro-save.json': { content: JSON.stringify(sample) }
+      }
+    })
+  });
+  const pulled = await pullFromGist({ token: 'fake_tok', gistId: 'g1' }, okFetch);
+  assert.equal(pulled.totalFocusMinutes, 120);
+
+  const emptyFetch = async () => ({
+    ok: true,
+    status: 200,
+    json: async () => ({ files: {} })
+  });
+  assert.equal(await pullFromGist({ token: 'fake_tok', gistId: 'g1' }, emptyFetch), null);
+
+  await assert.rejects(() => pullFromGist({ token: '', gistId: 'g1' }, okFetch), /Missing GitHub token/);
+  await assert.rejects(
+    () => pullFromGist({ token: 'fake_tok', gistId: 'g1' }, async () => ({ ok: false, status: 404 })),
+    /HTTP 404/
+  );
+});

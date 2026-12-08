@@ -605,7 +605,7 @@ body.mode-focus .app-shell {
   font-size: 18px;
 }
 
-.modal-close-btn {
+.chip-btn.modal-close-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
