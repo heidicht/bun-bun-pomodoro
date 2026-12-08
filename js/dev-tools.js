@@ -130,7 +130,7 @@ function showPassphraseModal(hooks) {
   card.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;">
       <strong style="font-size:15px;">🔐 Developer Access</strong>
-      <button type="button" id="dev-modal-close" style="border:none;background:transparent;font-size:16px;cursor:pointer;color:#8b6e7d;">✕</button>
+      <button type="button" id="dev-modal-close" aria-label="Close" style="border:none;background:transparent;cursor:pointer;color:#8b6e7d;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2.5 2.5l9 9M11.5 2.5l-9 9"/></svg></button>
     </div>
     <p style="margin:0;font-size:12px;color:#8b6e7d;">Enter your 16-digit dev key to unlock testing tools for this session.</p>
     <input id="dev-key-input" type="password" inputmode="numeric" autocomplete="off" placeholder="16-digit key"

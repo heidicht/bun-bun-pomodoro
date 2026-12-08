@@ -605,6 +605,16 @@ body.mode-focus .app-shell {
   font-size: 18px;
 }
 
+.modal-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  flex-shrink: 0;
+}
+
 .option-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
