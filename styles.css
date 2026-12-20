@@ -1107,6 +1107,32 @@ body.mode-focus .app-shell {
   text-decoration: underline;
 }
 
+.danger-box {
+  border-color: #f3cdd7;
+  background: #fff8fa;
+}
+
+.danger-btn {
+  border-color: #ebb6c4;
+  color: #b43c5d;
+  background: #fff;
+}
+
+.danger-btn:hover {
+  background: #fdebf0;
+  border-color: #d96b88;
+}
+
+.danger-btn-solid {
+  border-color: #c93b60;
+  background: #c93b60;
+  color: #fff;
+}
+
+.danger-btn-solid:hover {
+  background: #b02e50;
+}
+
 /* Animations */
 @keyframes idleBreathe {
   0%, 100% { transform: scale(1, 1) translateY(0px); }

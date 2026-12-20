@@ -258,6 +258,19 @@
         </div>
         <div id="sync-status" class="sync-status">Not connected (using local device storage).</div>
       </details>
+
+      <!-- Danger Zone: Reset Progress -->
+      <div class="sync-box danger-box">
+        <div style="font-size: 14px; font-weight: 700; color: #b43c5d;">🗑️ Reset All Progress</div>
+        <p style="margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.45;">
+          Clears your Biscuit Jar, Dex, Vocab Log, and cycle count on this device (and disconnects Cloud Sync so old cloud data won't pull back in).
+        </p>
+        <div class="sync-actions">
+          <button id="btn-reset-progress" class="chip-btn danger-btn" type="button">🗑️ Reset Progress</button>
+          <button id="btn-reset-confirm" class="chip-btn danger-btn-solid hidden" type="button">⚠️ Yes, Erase Everything</button>
+          <button id="btn-reset-cancel" class="chip-btn hidden" type="button">Cancel</button>
+        </div>
+      </div>
     </div>
   </div>
 

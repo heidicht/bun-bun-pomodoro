@@ -101,6 +101,9 @@ const el = {
   btnCopyGist: document.getElementById('btn-copy-gist'),
   btnSyncDisconnect: document.getElementById('btn-sync-disconnect'),
   syncStatus: document.getElementById('sync-status'),
+  btnResetProgress: document.getElementById('btn-reset-progress'),
+  btnResetConfirm: document.getElementById('btn-reset-confirm'),
+  btnResetCancel: document.getElementById('btn-reset-cancel'),
 
   modalDex: document.getElementById('modal-dex'),
   btnCloseDex: document.getElementById('btn-close-dex'),
@@ -510,6 +513,7 @@ function openSettingsModal() {
     refreshSyncSettingsUI();
   };
   paint();
+  setResetConfirmVisible(false);
   el.modalSettings.classList.remove('hidden');
 }
 
@@ -788,6 +792,40 @@ el.btnSyncDisconnect.addEventListener('click', () => {
   syncConfig = { token: '', gistId: '', lastSyncedAt: null };
   updateSyncBadge();
   refreshSyncSettingsUI();
+});
+
+function setResetConfirmVisible(visible) {
+  el.btnResetProgress.classList.toggle('hidden', visible);
+  el.btnResetConfirm.classList.toggle('hidden', !visible);
+  el.btnResetCancel.classList.toggle('hidden', !visible);
+}
+
+el.btnResetProgress.addEventListener('click', () => {
+  setResetConfirmVisible(true);
+});
+
+el.btnResetCancel.addEventListener('click', () => {
+  setResetConfirmVisible(false);
+});
+
+el.btnResetConfirm.addEventListener('click', () => {
+  if (syncPushTimer) {
+    clearTimeout(syncPushTimer);
+    syncPushTimer = null;
+  }
+  clearSyncConfig();
+  syncConfig = { token: '', gistId: '', lastSyncedAt: null };
+  updateSyncBadge();
+  stopTickLoop();
+  focusSession = null;
+  restSession = null;
+  state = resetState();
+  activeDexSet = state.settings.biscuitSet;
+  phase = 'LOBBY';
+  setResetConfirmVisible(false);
+  el.modalSettings.classList.add('hidden');
+  renderAll();
+  openSetupModal();
 });
 
 // Boot
