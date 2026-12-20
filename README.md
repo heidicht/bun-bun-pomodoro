@@ -23,6 +23,11 @@ All 6 expression sprites live cleanly in `assets/`:
 
 Replace any image file with your own drawing of the same filename to customize Bun Bun!
 
+## Credits & External Resources
+- **Typography**: [Huninn (粉圓體)](https://fonts.google.com/specimen/Huninn) designed by [justfont](https://justfont.com/), loaded via Google Fonts under the [SIL Open Font License, Version 1.1 (OFL-1.1)](https://fonts.google.com/specimen/Huninn/license).
+- **Optional Cross-Device Sync**: [GitHub Gists REST API](https://docs.github.com/en/rest/gists) (user-owned private Gist; no third-party backend).
+- **Sound Effects & Speech**: Built-in browser Web Audio API and Web Speech API (zero external audio dependencies).
+
 ## Running Automated Tests
 ```bash
 node --test tests/logic.test.mjs

@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Bun Bun Pomodoro & Biscuit Jar 🐰🥨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -257,6 +260,26 @@
           <button id="btn-sync-disconnect" class="chip-btn hidden" type="button">Disconnect</button>
         </div>
         <div id="sync-status" class="sync-status">Not connected (using local device storage).</div>
+      </details>
+
+      <!-- Credits & External Resources -->
+      <details class="sync-box" id="credits-details">
+        <summary>
+          <span>📜 Credits & External Resources</span>
+          <span style="font-size: 12px; color: var(--muted);">Licenses ▾</span>
+        </summary>
+        <ul class="credits-list">
+          <li>
+            <strong>Font — Huninn (粉圓體)</strong> by <a href="https://justfont.com/" target="_blank" rel="noopener noreferrer">justfont</a>, served via <a href="https://fonts.google.com/specimen/Huninn" target="_blank" rel="noopener noreferrer">Google Fonts</a>.
+            Licensed under <a href="https://fonts.google.com/specimen/Huninn/license" target="_blank" rel="noopener noreferrer">SIL Open Font License 1.1 (OFL-1.1)</a>.
+          </li>
+          <li>
+            <strong>Cloud Sync (Optional)</strong> powered by the <a href="https://docs.github.com/en/rest/gists" target="_blank" rel="noopener noreferrer">GitHub Gists REST API</a> using your own private Gist.
+          </li>
+          <li>
+            <strong>Audio & Pronunciation</strong> synthesized locally via browser Web Audio API & Web Speech API (no external audio files).
+          </li>
+        </ul>
       </details>
 
       <!-- Danger Zone: Reset Progress -->
