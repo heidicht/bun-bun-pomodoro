@@ -767,98 +767,344 @@ body.mode-focus .app-shell {
    ============================================================ */
 @media (min-width: 768px) {
   body {
-    padding: 32px 24px;
+    padding: 32px 28px;
   }
 
   .app-shell {
-    max-width: 860px;
-    padding: 28px 32px 32px;
-    border-radius: 32px;
-    gap: 24px;
+    max-width: 960px;
+    padding: 32px 38px 38px;
+    border-radius: 34px;
+    gap: 28px;
   }
 
   body.mode-focus .app-shell {
-    max-width: 560px;
-    padding: 36px 40px;
+    max-width: 680px;
+    padding: 44px 48px;
+  }
+
+  .topbar {
+    padding-bottom: 16px;
   }
 
   .brand {
-    font-size: 18px;
+    font-size: 22px;
+    gap: 10px;
   }
 
   .chip-btn {
+    padding: 9px 17px;
+    font-size: 14.5px;
+  }
+
+  .chip-btn.modal-close-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .badge {
     padding: 7px 14px;
-    font-size: 13px;
+    font-size: 14.5px;
+  }
+
+  .cycle-row {
+    font-size: 14.5px;
+    gap: 10px;
+  }
+
+  .cycle-dot {
+    width: 14px;
+    height: 14px;
+  }
+
+  .notice-banner {
+    padding: 14px 18px;
+    font-size: 14.5px;
   }
 
   /* 2-Column Lobby */
   .lobby-grid {
     display: grid;
-    grid-template-columns: 1fr 1.1fr;
-    gap: 36px;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 42px;
     align-items: center;
-    padding: 10px 4px;
+    padding: 16px 6px;
   }
 
-  .lobby-avatar {
-    width: 164px;
-    height: 164px;
-  }
-
-  .lobby-controls {
+  .lobby-hero {
     gap: 18px;
   }
 
+  .lobby-avatar {
+    width: 210px;
+    height: 210px;
+    border-width: 4px;
+  }
+
+  .lobby-controls {
+    gap: 22px;
+  }
+
+  .preset-row {
+    gap: 14px;
+  }
+
   .preset-card {
-    padding: 16px 10px;
+    padding: 22px 12px;
+    border-radius: 20px;
   }
 
   .preset-card strong {
-    font-size: 19px;
+    font-size: 25px;
+  }
+
+  .preset-card span {
+    font-size: 13.5px;
+    margin-top: 5px;
   }
 
   .primary-btn {
-    padding: 16px 22px;
-    font-size: 16px;
+    padding: 20px 26px;
+    font-size: 18.5px;
+    border-radius: 20px;
+  }
+
+  .ghost-btn {
+    padding: 13px 22px;
+    font-size: 15.5px;
   }
 
   /* Larger Serene Focus Ring on Desktop */
+  .focus-view {
+    gap: 28px;
+  }
+
+  .focus-status {
+    font-size: 14.5px;
+    padding: 8px 18px;
+  }
+
   .ring-wrap {
-    width: 280px;
-    height: 280px;
+    width: 340px;
+    height: 340px;
   }
 
   .timer-digits {
-    font-size: 56px;
+    font-size: 72px;
+  }
+
+  .timer-sub {
+    font-size: 15.5px;
+    margin-top: 6px;
   }
 
   /* 2-Column Rest Workspace */
   .rest-grid {
     display: grid;
-    grid-template-columns: 340px 1fr;
-    gap: 28px;
+    grid-template-columns: 400px 1fr;
+    gap: 34px;
     align-items: start;
   }
 
   .stage {
-    width: 340px;
-    height: 340px;
+    width: 400px;
+    height: 400px;
+    border-radius: 28px;
+  }
+
+  .speech {
+    min-height: 60px;
+    padding: 14px 18px;
+    font-size: 15.5px;
   }
 
   .jar-section {
     border-top: none;
     padding-top: 0;
+    gap: 14px;
   }
 
+  .jar-title {
+    font-size: 15.5px;
+  }
+
+  .jar-grid {
+    gap: 10px;
+  }
+
+  .biscuit-chip {
+    padding: 10px 15px;
+    font-size: 14.5px;
+    border-radius: 16px;
+  }
+
+  .vocab-card {
+    padding: 18px 20px;
+    gap: 9px;
+  }
+
+  .vocab-word {
+    font-size: 22px;
+  }
+
+  .vocab-pos {
+    font-size: 14px;
+  }
+
+  .vocab-en {
+    font-size: 15.5px;
+  }
+
+  .vocab-zh {
+    font-size: 15px;
+  }
+
+  .vocab-hook {
+    font-size: 14px;
+    padding: 10px 12px;
+  }
+
+  /* Roomier Modals on Desktop */
   .modal-card {
-    max-width: 560px;
-    padding: 24px;
+    max-width: 720px;
+    padding: 28px 32px;
+    border-radius: 28px;
+    gap: 18px;
+  }
+
+  .modal-head h2 {
+    font-size: 22px;
+  }
+
+  .option-grid {
+    gap: 12px;
+  }
+
+  .select-tile {
+    padding: 13px 12px;
+    border-radius: 16px;
+  }
+
+  .select-tile .t-icon {
+    font-size: 24px;
+  }
+
+  .select-tile strong {
+    font-size: 15px;
+  }
+
+  .select-tile small {
+    font-size: 12.5px;
+    margin-top: 2px;
+  }
+
+  .toggle-row {
+    padding: 14px 16px;
+    font-size: 15px;
+    border-radius: 16px;
+  }
+
+  .toggle-row small {
+    font-size: 13px;
+    margin-top: 2px;
+  }
+
+  .toggle-row input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    accent-color: var(--pink-strong);
+    cursor: pointer;
+  }
+
+  .sync-box {
+    padding: 16px 18px;
+    gap: 12px;
+    border-radius: 18px;
+  }
+
+  .sync-box summary {
+    font-size: 15px;
+  }
+
+  .sync-input {
+    padding: 11px 14px;
+    font-size: 14px;
+    border-radius: 12px;
+  }
+
+  .sync-status {
+    font-size: 13px;
   }
 
   .dex-grid {
     grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
+    gap: 12px;
   }
+
+  .dex-cell {
+    padding: 14px 8px;
+    font-size: 13px;
+  }
+
+  .dex-cell .d-icon {
+    font-size: 30px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .app-shell {
+    max-width: 1080px;
+    padding: 38px 46px 44px;
+  }
+
+  body.mode-focus .app-shell {
+    max-width: 740px;
+    padding: 50px 56px;
+  }
+
+  .lobby-avatar {
+    width: 232px;
+    height: 232px;
+  }
+
+  .ring-wrap {
+    width: 372px;
+    height: 372px;
+  }
+
+  .timer-digits {
+    font-size: 78px;
+  }
+
+  .rest-grid {
+    grid-template-columns: 440px 1fr;
+    gap: 40px;
+  }
+
+  .stage {
+    width: 440px;
+    height: 440px;
+  }
+
+  .modal-card {
+    max-width: 780px;
+  }
+}
+
+.sync-guide {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.55;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sync-guide a {
+  color: var(--pink-strong);
+  font-weight: 600;
+  text-decoration: underline;
 }
 
 /* Animations */

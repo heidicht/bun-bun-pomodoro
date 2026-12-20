@@ -224,7 +224,10 @@
 
       <!-- Backup & Cross-Device Sync -->
       <div class="sync-box">
-        <div style="font-size: 13px; font-weight: 700;">💾 Local Backup (JSON)</div>
+        <div style="font-size: 14px; font-weight: 700;">💾 Local Backup (JSON)</div>
+        <p style="margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.45;">
+          Simplest way to save progress: click <strong>Export Backup</strong> to download a <code>.json</code> save file, and <strong>Import Backup</strong> on another browser to restore it.
+        </p>
         <div class="sync-actions">
           <button id="btn-export-json" class="chip-btn" type="button">⬇️ Export Backup</button>
           <button id="btn-import-json" class="chip-btn" type="button">⬆️ Import Backup</button>
@@ -236,12 +239,17 @@
       <details class="sync-box" id="cloud-sync-details">
         <summary>
           <span>☁️ Cross-Device Cloud Sync (Private Gist)</span>
-          <span style="font-size: 11px; color: var(--muted);">Optional ▾</span>
+          <span style="font-size: 12px; color: var(--muted);">Optional ▾</span>
         </summary>
-        <p style="margin: 6px 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.45;">
-          Sync your jar & Dex across phone and computer using your own private GitHub Gist. Your token stays strictly in this browser—never uploaded to any server.
+        <p style="margin: 6px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.45;">
+          Auto-sync your jar & Dex across phone and computer using your own private GitHub Gist. Your token stays strictly in this browser—never uploaded to any server.
         </p>
-        <input id="sync-token-input" class="sync-input" type="password" autocomplete="off" placeholder="GitHub Token (Gists read/write permission only)" />
+        <ol class="sync-guide">
+          <li>Open <a href="https://github.com/settings/tokens/new?scopes=gist&description=Bun%20Bun%20Pomodoro%20Sync" target="_blank" rel="noopener noreferrer">GitHub New Token (gist)</a>, scroll down & click <strong>Generate token</strong>, then copy it.</li>
+          <li><strong>1st device:</strong> Paste the token below, leave <em>Gist ID</em> blank, and click <strong>Save & Sync Now</strong> (it auto-creates a private Gist).</li>
+          <li><strong>2nd device:</strong> Paste the same token + click <strong>Copy Gist ID</strong> from your 1st device, paste it into <em>Gist ID</em>, and click <strong>Save & Sync Now</strong>.</li>
+        </ol>
+        <input id="sync-token-input" class="sync-input" type="password" autocomplete="off" placeholder="GitHub Token (starts with ghp_...)" />
         <input id="sync-gist-input" class="sync-input" type="text" autocomplete="off" placeholder="Gist ID (leave blank on 1st device to auto-create)" />
         <div class="sync-actions">
           <button id="btn-sync-now" class="chip-btn active" type="button">☁️ Save & Sync Now</button>
